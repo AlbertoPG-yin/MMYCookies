@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frase Motivacional del Día</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f8ff;
+        }
+        .frase {
+            font-size: 24px;
+            color: #333;
+            margin: 30px auto;
+            max-width: 600px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .autor {
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>✨ Frase Motivacional ✨</h1>
+    <div id="frase-container" class="frase">
+        <!-- La frase aparecerá aquí -->
+    </div>
+    <button onclick="mostrarNuevaFrase()">Nueva Frase</button>
+
+    <script>
+        const frases = [
+            {texto: "El único modo de hacer un gran trabajo es amar lo que haces.", autor: "Steve Jobs"},
+            {texto: "No cuentes los días, haz que los días cuenten.", autor: "Muhammad Ali"},
+            {texto: "El futuro pertenece a quienes creen en la belleza de sus sueños.", autor: "Eleanor Roosevelt"},
+            {texto: "El éxito no es la clave de la felicidad. La felicidad es la clave del éxito.", autor: "Albert Schweitzer"},
+            {texto: "La vida es 10% lo que te sucede y 90% cómo reaccionas a ello.", autor: "Charles R. Swindoll"},
+            {texto: "No te preocupes por los fracasos, preocúpate por las oportunidades que pierdes cuando ni siquiera lo intentas.", autor: "Jack Canfield"},
+            {texto: "La única manera de hacer algo excelente es amar lo que haces.", autor: "Steve Jobs"},
+            {texto: "Cree que puedes y ya estarás a medio camino.", autor: "Theodore Roosevelt"},
+            {texto: "La motivación nos impulsa a comenzar y el hábito nos permite continuar.", autor: "Jim Ryun"},
+            {texto: "Tu tiempo es limitado, no lo gastes viviendo la vida de alguien más.", autor: "Steve Jobs"}
+        ];
+
+        function mostrarFraseAleatoria() {
+            const indice = Math.floor(Math.random() * frases.length);
+            const frase = frases[indice];
+            const contenedor = document.getElementById('frase-container');
+            contenedor.innerHTML = `
+                <p>"${frase.texto}"</p>
+                <div class="autor">— ${frase.autor}</div>
+            `;
+        }
+
+        function mostrarNuevaFrase() {
+            mostrarFraseAleatoria();
+        }
+
+        // Mostrar una frase al cargar la página
+        document.addEventListener('DOMContentLoaded', mostrarFraseAleatoria);
+    </script>
+</body>
+</html>
